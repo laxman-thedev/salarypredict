@@ -133,7 +133,7 @@ function AnalyticsPage() {
   const [level, setLevel] = useState("All experience")
   const [education, setEducation] = useState("All education")
   const [skill, setSkill] = useState("All skills")
-  const educationMultiplier = education === "Master's degree" ? 1.12 : education === "Bachelor's degree" ? 1 : 1
+  const educationMultiplier = education === "Master's degree" ? 1.12 : education === "Bachelor's degree" ? 0.96 : 1
   const skillMultiplier = skill === "Machine Learning" ? 1.15 : skill === "Cloud / AWS" ? 1.1 : skill === "Python" ? 1.04 : 1
   const filteredRoles = useMemo(() => roleData.filter((item) => role === "All roles" || item.role === role).map((item) => ({ ...item, salary: Number((item.salary * educationMultiplier * skillMultiplier).toFixed(1)) })), [role, educationMultiplier, skillMultiplier])
   const filteredLocations = useMemo(() => locations.filter((item) => location === "All locations" || item.city === location), [location])
